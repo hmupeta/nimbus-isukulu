@@ -79,6 +79,7 @@ def _db(user, password):
         "PORT": os.environ.get("DB_PORT", "5432"),
         "USER": user,
         "PASSWORD": password,
+        "OPTIONS": {"sslmode": "require"}, 
     }
 
 
