@@ -2,6 +2,8 @@ import os
 from pathlib import Path
 
 from django.core.exceptions import ImproperlyConfigured
+import dj_database_url # Add this at the top of your file
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -83,11 +85,20 @@ def _db(user, password):
     }
 
 
+
+# Delete the _db function entirely.
+# Replace the DATABASES dictionary with this:
 DATABASES = {
-    # The running app connects as school_app: not superuser, NOBYPASSRLS, so row-level security is enforced.
-    "default": _db(os.environ.get("APP_DB_USER", "school_app"), os.environ.get("APP_DB_PASSWORD", "app_pw")),
-    # Only for migrations and admin commands: python manage.py migrate --database=owner
-    "owner": _db(os.environ.get("OWNER_DB_USER", "school_owner"), os.environ.get("OWNER_DB_PASSWORD", "owner_pw")),
+    "default": dj_database_url.config(
+        env="DATABASE_URL", 
+        conn_max_age=600, 
+        ssl_require=True # Handles Neon SSL automatically
+    ),
+    "owner": dj_database_url.config(
+        env="OWNER_DATABASE_URL", 
+        conn_max_age=600, 
+        ssl_require=True
+    ),
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
