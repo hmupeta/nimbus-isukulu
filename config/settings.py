@@ -7,7 +7,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY", "dev-only-django-secret-change-before-real-use-0123456789")
 DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
-ALLOWED_HOSTS = [h.strip() for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",") if h.strip()]
+# config/settings.py
+
+# Option A: Hardcode it (Easiest)
+ALLOWED_HOSTS = [
+    'nimbus-isukulu.onrender.com', 
+    'localhost', 
+    '127.0.0.1'
+]
 
 INSTALLED_APPS = [
     "rest_framework",
