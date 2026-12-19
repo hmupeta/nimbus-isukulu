@@ -1,0 +1,24 @@
+[
+{
+  "model": "tenancy.tenant",
+  "pk": "13bca76b-8dab-44e1-bc28-12e2a9c0b232",
+  "fields": {
+    "slug": "school-b",
+    "name": "Demo School B",
+    "status": "ACTIVE",
+    "currency": "ZMW",
+    "created_at": "2026-12-16T13:00:48.748Z"
+  }
+},
+{
+  "model": "tenancy.tenant",
+  "pk": "eb18acd1-a351-4a60-9d93-f1b0ad731ab1",
+  "fields": {
+    "slug": "school-a",
+    "name": "Demo School A",
+    "status": "ACTIVE",
+    "currency": "ZMW",
+    "created_at": "2026-12-16T13:00:47.926Z"
+  }
+}
+]
