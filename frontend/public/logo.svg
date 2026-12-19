@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 128" role="img" aria-label="Nimbus iSukulu">
+  <svg x="0" y="0" width="92" height="128" viewBox="-4 -4 70 110">
+    <g fill="none" stroke="#26344F" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="24,0 48,24 24,48 0,24"/><line x1="24" y1="48" x2="24" y2="66"/><polyline points="12,78 24,66 36,78"/>
+    </g>
+    <polygon points="24,12 36,24 24,36 12,24" fill="#26344F"/>
+    <polygon points="19,102 57,76 63,102" fill="#26344F"/>
+    <g stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"><line x1="44" y1="92" x2="48" y2="88"/><line x1="50" y1="95" x2="54" y2="91"/><line x1="56" y1="97" x2="60" y2="93"/></g>
+  </svg>
+  <text x="112" y="72" font-family="Trebuchet MS, Verdana, Arial, sans-serif" font-size="50" font-weight="700" letter-spacing="-0.5"><tspan fill="#26344F">Nimbus</tspan><tspan fill="#15803D" dx="10">iSukulu</tspan></text>
+  <rect x="114" y="88" width="64" height="5" rx="2.5" fill="#F5B700"/>
+</svg>

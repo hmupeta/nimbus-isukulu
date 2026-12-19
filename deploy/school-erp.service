@@ -1,0 +1,16 @@
+# /etc/systemd/system/school-erp.service
+[Unit]
+Description=Nimbu iSukulu (gunicorn)
+After=network.target postgresql.service
+
+[Service]
+User=schoolerp
+Group=schoolerp
+WorkingDirectory=/srv/school-erp
+EnvironmentFile=/etc/school-erp.env
+ExecStart=/srv/school-erp/.venv/bin/gunicorn config.wsgi --bind 127.0.0.1:8000 --workers 3 --access-logfile -
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

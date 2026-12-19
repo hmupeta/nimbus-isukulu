@@ -1,0 +1,16 @@
+# /etc/systemd/system/school-erp-worker.service  - sends the queued WhatsApp messages
+[Unit]
+Description=Nimbu iSukulu message sender
+After=network.target postgresql.service school-erp.service
+
+[Service]
+User=schoolerp
+Group=schoolerp
+WorkingDirectory=/srv/school-erp
+EnvironmentFile=/etc/school-erp.env
+ExecStart=/srv/school-erp/.venv/bin/python manage.py send_notifications --interval 15
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,12 @@
+# /etc/caddy/Caddyfile  - Caddy gets and renews the HTTPS certificate by itself.
+school.example.com {
+    encode gzip
+    handle /api/* {
+        reverse_proxy 127.0.0.1:8000
+    }
+    handle {
+        root * /srv/school-erp/frontend/dist
+        try_files {path} /index.html
+        file_server
+    }
+}

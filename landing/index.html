@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nimbus iSukulu | School ERP & Management System in Zambia</title>
+<meta name="description" content="Nimbus iSukulu runs admissions, results approval, fee invoices, mobile money payments and WhatsApp updates for Zambian schools. From K3,500 per term." />
+<meta name="keywords" content="school management system Zambia, school ERP Lusaka, mobile money school fees Zambia, school results approval system, Nimbus iSukulu" />
+<meta name="robots" content="index, follow" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<meta property="og:title" content="Nimbus iSukulu | School ERP in Zambia" />
+<meta property="og:description" content="Run the whole school from one place. Results approval, mobile money fees, and WhatsApp updates. From K3,500/term." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #26344F; --green-dark: #1a2540; --green-mid: #2F5597;
+  --green-light: #EEF3F9; --green-glow: rgba(47, 85, 151, 0.15);
+  --amber: #F5B700; --amber-light: #FFF8DB;
+  --text: #0f172a; --text-mid: #475569; --text-muted: #64748b;
+  --bg: #ffffff; --surface: #f8fafc; --surface2: #f1f5f9;
+  --border: #e2e8f0; --border-mid: #cbd5e1;
+  --radius: 12px; --radius-lg: 20px; --radius-xl: 28px;
+  --shadow-sm: 0 2px 8px rgba(26, 37, 64, 0.05);
+  --shadow-md: 0 8px 30px rgba(26, 37, 64, 0.08);
+  --shadow-lg: 0 20px 60px rgba(26, 37, 64, 0.14);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: 'DM Sans', system-ui, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
+h1, h2, h3, h4 { font-family: 'Poppins', sans-serif; color: var(--text); line-height: 1.2; }
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; transition: color 0.2s; }
+ul { list-style: none; }
+.ico { width: 18px; height: 18px; flex-shrink: 0; }
+
+#prog { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 999; background: linear-gradient(90deg, var(--green-mid), var(--amber)); transform-origin: left; transform: scaleX(0); transition: transform 0.1s linear; }
+
+/* ── NAV (icon links, glass bar) ── */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 76px; display: flex; align-items: center; justify-content: space-between; padding: 0 6%; transition: background 0.4s, box-shadow 0.4s; }
+nav.solid { background: rgba(255, 255, 255, 0.82); backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); box-shadow: 0 1px 0 var(--border), 0 8px 30px rgba(26, 37, 64, 0.06); }
+.nav-logo { display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 20px; color: var(--green); }
+.nav-logo img { height: 36px; width: 36px; }
+.nav-links { display: flex; align-items: center; gap: 6px; }
+.nav-links a { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--text-mid); padding: 8px 12px; border-radius: 10px; transition: all 0.2s; }
+.nav-links a .ico { color: var(--text-muted); transition: color 0.2s, transform 0.2s; }
+.nav-links a:hover { background: var(--green-light); color: var(--green-mid); }
+.nav-links a:hover .ico { color: var(--green-mid); transform: translateY(-1px); }
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+.nav-login { display: inline-flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; color: var(--text-mid); padding: 9px 14px; border-radius: 10px; border: 1px solid var(--border); transition: all 0.2s; }
+.nav-login:hover { border-color: var(--green-mid); color: var(--green-mid); }
+.nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--green-mid); color: #fff; padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700; font-family: 'Poppins', sans-serif; transition: all 0.2s; box-shadow: 0 6px 18px rgba(47, 85, 151, 0.28); }
+.nav-cta:hover { background: var(--green); transform: translateY(-2px); }
+.nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 10px; padding: 8px; cursor: pointer; color: var(--text); }
+.mobile-menu { display: none; position: fixed; top: 76px; left: 0; right: 0; background: #fff; box-shadow: var(--shadow-md); padding: 12px 6% 20px; flex-direction: column; gap: 4px; z-index: 99; }
+.mobile-menu.open { display: flex; }
+.mobile-menu a { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 10px; font-weight: 600; color: var(--text-mid); }
+.mobile-menu a:hover { background: var(--green-light); color: var(--green-mid); }
+
+/* ── HERO ── */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 130px 6% 80px; background: radial-gradient(ellipse 80% 60% at 50% 0%, var(--green-light) 0%, #fff 70%); position: relative; overflow: hidden; }
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 60px; max-width: 1280px; margin: 0 auto; width: 100%; position: relative; z-index: 2; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.85); border: 1px solid var(--border); border-radius: 50px; padding: 6px 16px; font-size: 13px; font-weight: 600; color: var(--green-mid); margin-bottom: 24px; }
+.hero h1 { font-size: clamp(36px, 4.5vw, 56px); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 20px; }
+.hero h1 span { background: linear-gradient(135deg, var(--green-mid), var(--amber)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-lead { font-size: clamp(16px, 1.3vw, 19px); color: var(--text-mid); max-width: 540px; margin-bottom: 36px; line-height: 1.7; }
+.hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 14px 28px; border-radius: 12px; font-size: 16px; font-weight: 700; font-family: 'Poppins', sans-serif; border: none; cursor: pointer; transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+.btn .ico { width: 18px; height: 18px; }
+.btn-primary { background: var(--green-mid); color: #fff; box-shadow: 0 6px 22px rgba(47, 85, 151, 0.3); }
+.btn-primary:hover { background: var(--green); transform: translateY(-3px); box-shadow: 0 10px 32px rgba(47, 85, 151, 0.4); }
+.btn-ghost { background: #fff; color: var(--text); border: 1.5px solid var(--border-mid); }
+.btn-ghost:hover { border-color: var(--green-mid); color: var(--green-mid); transform: translateY(-2px); }
+.hero-visual { position: relative; }
+.preview { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; }
+.preview-bar { display: flex; align-items: center; gap: 6px; padding: 12px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.preview-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-mid); display: block; }
+.preview-bar small { margin-left: auto; color: var(--text-muted); font-size: 12px; }
+.preview-body { display: grid; grid-template-columns: 150px 1fr; min-height: 340px; }
+.preview-side { background: var(--green); padding: 18px 12px; color: #c9d6ea; font-size: 13px; }
+.preview-side span { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; margin-bottom: 2px; }
+.preview-side span.on { background: rgba(255,255,255,0.14); color: #fff; font-weight: 600; }
+.preview-side .ico { width: 15px; height: 15px; }
+.preview-main { padding: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.kpis div { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+.kpis strong { display: block; font-family: 'Poppins'; font-size: 18px; color: var(--green); }
+.kpis small { color: var(--text-muted); font-size: 12px; }
+.prow { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--surface2); font-size: 14px; }
+.tag { font-size: 11.5px; font-weight: 700; border-radius: 999px; padding: 3px 10px; background: #E8EEF7; color: var(--green-mid); white-space: nowrap; }
+.tag.gold { background: #FFF4CC; color: #7A5A00; }
+.tag.green { background: #DCFCE7; color: #166534; }
+.preview-note { font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 12px; }
+
+/* ── STATS ── */
+.stats-bar { background: var(--green-dark); padding: 48px 6%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat { text-align: center; border-right: 1px solid rgba(255,255,255,0.1); }
+.stat:last-child { border-right: none; }
+.stat-num { font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 800; color: #fff; line-height: 1.1; }
+.stat-num em { color: var(--amber); font-style: normal; }
+.stat-label { color: rgba(255,255,255,0.65); font-size: 14px; margin-top: 8px; }
+
+/* ── SECTIONS ── */
+section { padding: 100px 6%; }
+section.alt { background: var(--surface); }
+.sec-head { text-align: center; max-width: 720px; margin: 0 auto 64px; }
+.sec-label { display: inline-flex; align-items: center; gap: 8px; font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green-mid); margin-bottom: 12px; background: var(--green-light); padding: 6px 16px; border-radius: 50px; }
+.sec-title { font-size: clamp(28px, 4vw, 44px); font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+.sec-sub { font-size: 17px; color: var(--text-muted); line-height: 1.7; }
+
+.sr { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.sr.up { opacity: 1; transform: translateY(0); }
+.sr-l { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.sr-l.up { opacity: 1; transform: translateX(0); }
+.sr-r { opacity: 0; transform: translateX(40px); transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.sr-r.up { opacity: 1; transform: translateX(0); }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+.feat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+.feat-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 32px; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); position: relative; overflow: hidden; }
+.feat-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); border-color: var(--green-mid); }
+.feat-icon { width: 56px; height: 56px; border-radius: 14px; background: linear-gradient(135deg, var(--green-light), #fff); border: 1px solid var(--border); color: var(--green-mid); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; transition: transform 0.3s; }
+.feat-icon .ico { width: 26px; height: 26px; }
+.feat-card:hover .feat-icon { transform: scale(1.08) rotate(-4deg); }
+.feat-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+.feat-card p { font-size: 15px; color: var(--text-muted); line-height: 1.65; }
+
+.roles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.role-card { background: #fff; border-left: 4px solid var(--green-mid); border-radius: 0 var(--radius) var(--radius) 0; padding: 24px 28px; box-shadow: var(--shadow-sm); transition: all 0.3s; display: flex; gap: 16px; }
+.role-card:hover { transform: translateX(6px); box-shadow: var(--shadow-md); }
+.role-ico { width: 40px; height: 40px; border-radius: 10px; background: var(--green-light); color: var(--green-mid); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.role-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--green-dark); }
+.role-card p { font-size: 14.5px; color: var(--text-muted); line-height: 1.6; }
+
+.how-steps { position: relative; max-width: 900px; margin: 0 auto; }
+.how-line { position: absolute; left: 24px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.how-line-fill { position: absolute; left: 24px; top: 0; width: 2px; height: 0%; background: linear-gradient(180deg, var(--green-mid), var(--amber)); transition: height 0.6s ease; }
+.how-step { display: flex; gap: 32px; padding-bottom: 48px; position: relative; }
+.how-step:last-child { padding-bottom: 0; }
+.step-dot { width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0; background: #fff; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 800; color: var(--text-muted); position: relative; z-index: 2; transition: all 0.4s; }
+.how-step.active .step-dot { background: var(--green-mid); border-color: var(--green-mid); color: #fff; box-shadow: 0 0 0 6px var(--green-light); }
+.step-body h3 { font-size: 19px; font-weight: 700; margin-bottom: 8px; transition: color 0.3s; }
+.how-step.active .step-body h3 { color: var(--green-mid); }
+.step-body p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+.prices-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch; }
+.price-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 36px 32px; display: flex; flex-direction: column; transition: all 0.3s; position: relative; }
+.price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.price-card.hot { border: 2px solid var(--green-mid); box-shadow: var(--shadow-lg), 0 0 0 4px var(--green-glow); }
+.price-card.hot::before { content: 'Most Popular'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--green-mid); color: #fff; font-size: 12px; font-weight: 700; padding: 4px 16px; border-radius: 50px; font-family: 'Poppins', sans-serif; letter-spacing: 0.05em; }
+.price-tag { font-size: 13px; font-weight: 700; color: var(--green-mid); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px; }
+.price-amt { font-size: 42px; font-weight: 800; color: var(--text); line-height: 1; margin-bottom: 4px; }
+.price-amt small { font-size: 16px; font-weight: 500; color: var(--text-muted); }
+.price-desc { font-size: 15px; color: var(--text-muted); margin-bottom: 24px; }
+.price-features { margin-bottom: 32px; flex: 1; }
+.price-features li { font-size: 15px; color: var(--text-mid); padding: 8px 0 8px 28px; position: relative; border-bottom: 1px solid var(--surface); }
+.price-features li:last-child { border-bottom: none; }
+.price-features li::before { content: ''; position: absolute; left: 2px; top: 13px; width: 14px; height: 14px; border-radius: 50%; background: var(--green-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F5597' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/10px no-repeat; }
+.price-note { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.pay-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 24px; text-align: center; transition: all 0.3s; }
+.pay-card:hover { border-color: var(--green-mid); box-shadow: var(--shadow-sm); }
+.pay-icon { width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 14px; background: var(--green-light); color: var(--green-mid); display: flex; align-items: center; justify-content: center; }
+.pay-icon .ico { width: 24px; height: 24px; }
+.pay-card strong { display: block; font-size: 16px; margin-bottom: 6px; color: var(--text); }
+.pay-card span { font-size: 14px; color: var(--text-muted); line-height: 1.5; }
+
+.faq-list { max-width: 800px; margin: 0 auto; }
+details { border-bottom: 1px solid var(--border); padding: 20px 0; }
+details summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; display: flex; justify-content: space-between; align-items: center; color: var(--text); gap: 16px; }
+details summary::-webkit-details-marker { display: none; }
+details summary::after { content: ''; width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%; background: var(--green-light) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232F5597' stroke-width='2.5' stroke-linecap='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'/%3E%3Cline x1='5' y1='12' x2='19' y2='12'/%3E%3C/svg%3E") center/14px no-repeat; transition: transform 0.3s; }
+details[open] summary::after { transform: rotate(45deg); }
+details p { color: var(--text-muted); margin-top: 12px; line-height: 1.7; font-size: 15px; }
+
+.cta-section { background: linear-gradient(160deg, var(--green-dark), var(--green) 60%, var(--green-mid)); padding: 100px 6%; text-align: center; position: relative; overflow: hidden; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px); background-size: 40px 40px; pointer-events: none; }
+.cta-section h2 { color: #fff; font-size: clamp(28px, 4vw, 48px); margin-bottom: 16px; position: relative; z-index: 1; }
+.cta-section > p { color: rgba(255,255,255,0.85); font-size: 18px; max-width: 600px; margin: 0 auto 40px; position: relative; z-index: 1; }
+.demo-form { max-width: 600px; margin: 0 auto; background: #fff; border-radius: var(--radius-xl); padding: 40px; box-shadow: 0 32px 80px rgba(0,0,0,0.25); position: relative; z-index: 1; text-align: left; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.fg label { font-size: 13px; font-weight: 700; color: var(--text); font-family: 'Poppins', sans-serif; }
+.fg input, .fg select { border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 16px; font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--surface); outline: none; width: 100%; transition: all 0.2s; }
+.fg input:focus, .fg select:focus { border-color: var(--green-mid); background: #fff; box-shadow: 0 0 0 4px var(--green-glow); }
+.btn-submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--green-mid); color: #fff; border: none; border-radius: 12px; padding: 16px; font-size: 16px; font-weight: 700; font-family: 'Poppins', sans-serif; cursor: pointer; box-shadow: 0 6px 20px rgba(47, 85, 151, 0.3); transition: all 0.2s; margin-top: 8px; }
+.btn-submit:hover { background: var(--green); transform: translateY(-2px); }
+.form-note { font-size: 13px; color: var(--text-muted); text-align: center; margin-top: 16px; }
+#successMsg { display: none; margin-top: 16px; padding: 16px; background: var(--green-light); border-radius: 10px; border: 1.5px solid var(--green-mid); text-align: center; color: var(--green-dark); font-weight: 600; }
+
+footer { background: var(--green-dark); padding: 64px 6% 32px; color: rgba(255,255,255,0.6); }
+.foot-inner { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+.foot-brand { font-family: 'Poppins', sans-serif; font-weight: 800; font-size: 22px; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.foot-brand img { height: 32px; width: 32px; }
+footer h4 { font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.9); margin-bottom: 20px; }
+footer ul li { margin-bottom: 12px; }
+footer ul li a { color: rgba(255,255,255,0.55); font-size: 14px; display: inline-flex; align-items: center; gap: 8px; transition: color 0.2s; }
+footer ul li a .ico { width: 15px; height: 15px; }
+footer ul li a:hover { color: #fff; }
+.foot-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; display: flex; justify-content: space-between; font-size: 13px; flex-wrap: wrap; gap: 16px; }
+
+@media (max-width: 1000px) { .nav-links { display: none; } .nav-toggle { display: inline-flex; } }
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; text-align: center; }
+  .hero-lead { margin-left: auto; margin-right: auto; }
+  .hero-ctas { justify-content: center; }
+  .hero-visual { order: -1; }
+  .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  .stat { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 24px; }
+  .stat:last-child { border-bottom: none; }
+  .form-row { grid-template-columns: 1fr; }
+  .foot-inner { grid-template-columns: 1fr 1fr; }
+  .nav-login span { display: none; }
+}
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: 1fr; }
+  .foot-inner { grid-template-columns: 1fr; }
+  .demo-form { padding: 28px 20px; }
+  .nav-cta span { display: none; }
+  .preview-body { grid-template-columns: 1fr; }
+  .preview-side { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<!-- Icon set (inline, no network needed) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L2 12V2h10l8.6 8.6a2 2 0 0 1 0 2.8z"/><circle cx="7" cy="7" r="1.5"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+    <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></symbol>
+    <symbol id="i-results" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16.5" cy="14" r="1.2"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></symbol>
+    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></symbol>
+    <symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+    <symbol id="i-family" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/><circle cx="5" cy="9" r="2"/><circle cx="19" cy="9" r="2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22 6 12 13 2 6"/></symbol>
+  </defs>
+</svg>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="nav-logo">
+    <img src="/nimbus-logo.png" alt="" />
+    Nimbus iSukulu
+  </a>
+  <div class="nav-links">
+    <a href="#features"><svg class="ico"><use href="#i-layers"/></svg>Features</a>
+    <a href="#roles"><svg class="ico"><use href="#i-users"/></svg>Roles</a>
+    <a href="#how"><svg class="ico"><use href="#i-route"/></svg>How it works</a>
+    <a href="#pricing"><svg class="ico"><use href="#i-tag"/></svg>Pricing</a>
+    <a href="#faq"><svg class="ico"><use href="#i-help"/></svg>FAQ</a>
+  </div>
+  <div class="nav-actions">
+    <a href="/login" class="nav-login"><svg class="ico"><use href="#i-login"/></svg><span>Sign in</span></a>
+    <a href="#contact" class="nav-cta"><svg class="ico"><use href="#i-calendar"/></svg><span>Book a demo</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><svg class="ico" width="20" height="20"><use href="#i-menu"/></svg></button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features"><svg class="ico"><use href="#i-layers"/></svg>Features</a>
+  <a href="#roles"><svg class="ico"><use href="#i-users"/></svg>Roles</a>
+  <a href="#how"><svg class="ico"><use href="#i-route"/></svg>How it works</a>
+  <a href="#pricing"><svg class="ico"><use href="#i-tag"/></svg>Pricing</a>
+  <a href="#faq"><svg class="ico"><use href="#i-help"/></svg>FAQ</a>
+  <a href="/login"><svg class="ico"><use href="#i-login"/></svg>Sign in</a>
+  <a href="#contact"><svg class="ico"><use href="#i-calendar"/></svg>Book a demo</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-left sr-l">
+      <div class="hero-badge"><svg class="ico" width="16" height="16"><use href="#i-school"/></svg> Built specifically for Zambian schools</div>
+      <h1>Run the whole school from one place, and <span>keep parents in the loop.</span></h1>
+      <p class="hero-lead">Student records, results approval chains, fee invoices, mobile money payments, and automated WhatsApp updates. Every role sees exactly what it needs, and every school's data stays completely separate and secure.</p>
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary">See pricing <svg class="ico"><use href="#i-arrow"/></svg></a>
+        <a href="#contact" class="btn btn-ghost"><svg class="ico"><use href="#i-calendar"/></svg> Book a free demo</a>
+      </div>
+    </div>
+    <div class="hero-visual sr-r">
+      <div class="preview" aria-label="Illustrative preview of the Nimbus iSukulu dashboard">
+        <div class="preview-bar"><i></i><i></i><i></i><small>Nimbus iSukulu</small></div>
+        <div class="preview-body">
+          <aside class="preview-side">
+            <span class="on"><svg class="ico"><use href="#i-dashboard"/></svg>Dashboard</span>
+            <span><svg class="ico"><use href="#i-users"/></svg>Students</span>
+            <span><svg class="ico"><use href="#i-results"/></svg>Results</span>
+            <span><svg class="ico"><use href="#i-wallet"/></svg>Fees</span>
+            <span><svg class="ico"><use href="#i-message"/></svg>Parents</span>
+            <span><svg class="ico"><use href="#i-printer"/></svg>Report cards</span>
+          </aside>
+          <div class="preview-main">
+            <div class="kpis">
+              <div><strong>412</strong><small>Active pupils</small></div>
+              <div><strong>K48,200</strong><small>Collected this term</small></div>
+              <div><strong>2</strong><small>Classes to approve</small></div>
+            </div>
+            <div class="prow"><span>Grade 8A · Mathematics</span><span class="tag">With headmaster</span></div>
+            <div class="prow"><span>Grade 8B · English</span><span class="tag gold">Returned for fixes</span></div>
+            <div class="prow"><span>Term 3 invoices</span><span class="tag">Sent to parents</span></div>
+            <div class="prow"><span>Mobile money received</span><span class="tag green">Receipt sent</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="preview-note">Illustrative preview. Your school's real screens look like this with your own data.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATS (facts about the product, not customer counts) -->
+<div class="stats-bar" id="statsBar">
+  <div class="stat sr d1"><div class="stat-num">5</div><div class="stat-label">User roles, each with its own screen</div></div>
+  <div class="stat sr d2"><div class="stat-num">100<em>%</em></div><div class="stat-label">Payments and changes kept on record</div></div>
+  <div class="stat sr d3"><div class="stat-num">3<em>&nbsp;wks</em></div><div class="stat-label">Typical time from first call to live</div></div>
+  <div class="stat sr d4"><div class="stat-num">K3,500</div><div class="stat-label">Starter price per term</div></div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="sec-head sr">
+    <span class="sec-label"><svg class="ico" width="14" height="14"><use href="#i-layers"/></svg> Comprehensive ERP modules</span>
+    <h2 class="sec-title">Everything the school office does, in one system</h2>
+    <p class="sec-sub">Set it up once, then let each person do their part. The system enforces the correct order: teachers enter, class teachers check, the headmaster approves, and only then do parents see results.</p>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card sr d1"><div class="feat-icon"><svg class="ico"><use href="#i-users"/></svg></div><h3>Students &amp; families</h3><p>Admission records, classes, guardians, and siblings linked to one guardian account. Bulk import from Excel or CSV, checked row by row before anything is saved.</p></div>
+    <div class="feat-card sr d2"><div class="feat-icon"><svg class="ico"><use href="#i-check"/></svg></div><h3>Results with approval chain</h3><p>Subject teachers enter scores. The class teacher compiles and can send a subject back with a reason. The headmaster approves, and results are released to parents. Every change is recorded.</p></div>
+    <div class="feat-card sr d3"><div class="feat-icon"><svg class="ico"><use href="#i-printer"/></svg></div><h3>Printable report cards</h3><p>One click prints a whole class or a single student's card. Each shows grades from your grading scale, position in class, teacher remarks, and signature lines.</p></div>
+    <div class="feat-card sr d4"><div class="feat-icon"><svg class="ico"><use href="#i-wallet"/></svg></div><h3>Fees, invoices &amp; receipts</h3><p>Generate term invoices from your fee items. Record cash, bank, or mobile money payments, or let parents pay online. Mistakes are reversed with a reason, never deleted, and every payment is posted to double-entry books.</p></div>
+    <div class="feat-card sr d1"><div class="feat-icon"><svg class="ico"><use href="#i-family"/></svg></div><h3>Parent portal</h3><p>Parents see only their own children, balances, invoices, approved results, and report cards. They cannot see other families or unapproved marks.</p></div>
+    <div class="feat-card sr d2"><div class="feat-icon"><svg class="ico"><use href="#i-message"/></svg></div><h3>WhatsApp updates</h3><p>Automatic messages when results are released, invoices are issued, and payments arrive. Bursars can send fee reminders with one press. Includes a test mode to preview messages first.</p></div>
+  </div>
+</section>
+
+<!-- ROLES -->
+<section class="alt" id="roles">
+  <div class="sec-head sr">
+    <span class="sec-label"><svg class="ico" width="14" height="14"><use href="#i-shield"/></svg> Role-based access</span>
+    <h2 class="sec-title">Each person gets their own screen</h2>
+    <p class="sec-sub">Staff see the menus for their job. Nothing is hidden behind a password; the menu simply does not offer what the role may not do.</p>
+  </div>
+  <div class="roles-grid">
+    <div class="role-card sr d1"><div class="role-ico"><svg class="ico"><use href="#i-school"/></svg></div><div><h3>School administrator</h3><p>Sets up years, terms, classes, subjects, the grading scale, staff and parent accounts, and fee items.</p></div></div>
+    <div class="role-card sr d2"><div class="role-ico"><svg class="ico"><use href="#i-cap"/></svg></div><div><h3>Headmaster</h3><p>Sees where every class stands, approves or returns results, prints report cards, and reviews the fees overview.</p></div></div>
+    <div class="role-card sr d3"><div class="role-ico"><svg class="ico"><use href="#i-users"/></svg></div><div><h3>Class teacher</h3><p>Sees every subject for the class, checks the whole picture, compiles it, and prints the class's report cards.</p></div></div>
+    <div class="role-card sr d4"><div class="role-ico"><svg class="ico"><use href="#i-book"/></svg></div><div><h3>Subject teacher</h3><p>Enters scores only for the classes and subjects assigned to them, then submits for review.</p></div></div>
+    <div class="role-card sr d1"><div class="role-ico"><svg class="ico"><use href="#i-wallet"/></svg></div><div><h3>Bursar</h3><p>Generates invoices, records payments, sends automated reminders, and reconciles online mobile money payments.</p></div></div>
+    <div class="role-card sr d2"><div class="role-ico"><svg class="ico"><use href="#i-family"/></svg></div><div><h3>Parent</h3><p>Pays fees by mobile money, checks balances, and downloads approved report cards from a phone or laptop.</p></div></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="sec-head sr">
+    <span class="sec-label"><svg class="ico" width="14" height="14"><use href="#i-route"/></svg> Getting started</span>
+    <h2 class="sec-title">From first call to live school in about three weeks</h2>
+    <p class="sec-sub">We do the heavy lifting. Your staff learn only the parts they use every day.</p>
+  </div>
+  <div class="how-steps" id="howSteps">
+    <div class="how-line"></div>
+    <div class="how-line-fill" id="howLineFill"></div>
+    <div class="how-step sr" data-step="0"><div class="step-dot">01</div><div class="step-body"><h3>Book a demo</h3><p>We walk through the system with your head teacher and bursar, using your real grade and class structure.</p></div></div>
+    <div class="how-step sr d1" data-step="1"><div class="step-dot">02</div><div class="step-body"><h3>We set up your school</h3><p>Academic year, terms, classes, subjects, grading scale, and fee items are loaded directly from your spreadsheets.</p></div></div>
+    <div class="how-step sr d2" data-step="2"><div class="step-dot">03</div><div class="step-body"><h3>Import your students</h3><p>Bulk import with a validation check first. Parent logins are created with temporary passwords, and each parent chooses their own.</p></div></div>
+    <div class="how-step sr d3" data-step="3"><div class="step-dot">04</div><div class="step-body"><h3>Train, then pilot</h3><p>Staff practise in a test mode with no real money. The first real term runs alongside your current process for safety.</p></div></div>
+    <div class="how-step sr d4" data-step="4"><div class="step-dot">05</div><div class="step-body"><h3>Go live</h3><p>Turn on the features you want. We stay with you through the first results cycle and the first invoice run.</p></div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="alt" id="pricing">
+  <div class="sec-head sr">
+    <span class="sec-label"><svg class="ico" width="14" height="14"><use href="#i-tag"/></svg> Transparent pricing</span>
+    <h2 class="sec-title">Simple pricing, based on pupil count</h2>
+    <p class="sec-sub">One price per school per term. Your pupil band is set by the number of active students on the day we bill. Everything in the system is included in every band.</p>
+  </div>
+  <div class="prices-grid">
+    <div class="price-card sr d1">
+      <div class="price-tag">Starter</div>
+      <div class="price-amt">K3,500 <small>/ term</small></div>
+      <p class="price-desc">Up to 300 pupils</p>
+      <ul class="price-features">
+        <li>All features listed on this page</li>
+        <li>Onboarding and staff training</li>
+        <li>Email and WhatsApp support</li>
+        <li>One-time setup fee of K2,000</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%">Start with Starter</a>
+    </div>
+    <div class="price-card hot sr d2">
+      <div class="price-tag">Growth</div>
+      <div class="price-amt">K6,500 <small>/ term</small></div>
+      <p class="price-desc">301 to 800 pupils</p>
+      <ul class="price-features">
+        <li>Everything in Starter</li>
+        <li>Priority support during results and fee cycles</li>
+        <li>Extra training sessions for new staff</li>
+        <li>One-time setup fee of K2,000</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%">Start with Growth</a>
+    </div>
+    <div class="price-card sr d3">
+      <div class="price-tag">Large schools</div>
+      <div class="price-amt">K10,000 <small>/ term</small></div>
+      <p class="price-desc">801 pupils and above</p>
+      <ul class="price-features">
+        <li>Everything in Growth</li>
+        <li>Multi-campus setup on request</li>
+        <li>Dedicated onboarding plan</li>
+        <li>One-time setup fee of K2,000</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%">Talk to us</a>
+    </div>
+  </div>
+  <p class="price-note sr">Prices in ZMW (kwacha), excluding any mobile money or card charges deducted by the payment provider. Confirm current prices before publishing.</p>
+</section>
+
+<!-- PAYMENT METHODS -->
+<section>
+  <div class="sec-head sr">
+    <span class="sec-label"><svg class="ico" width="14" height="14"><use href="#i-wallet"/></svg> Flexible payments</span>
+    <h2 class="sec-title">How you pay us</h2>
+    <p class="sec-sub">Choose whichever is easiest for the school. Every payment is quoted against your invoice number, so it is matched the same day.</p>
+  </div>
+  <div class="pay-grid">
+    <div class="pay-card sr d1"><div class="pay-icon"><svg class="ico"><use href="#i-mobile"/></svg></div><strong>MTN Mobile Money</strong><span>Pay the platform's MTN number and quote the invoice number. Confirmed and recorded.</span></div>
+    <div class="pay-card sr d2"><div class="pay-icon"><svg class="ico"><use href="#i-bank"/></svg></div><strong>Bank transfer</strong><span>Pay into the platform's ZMW account and quote the invoice number. Send us the slip.</span></div>
+    <div class="pay-card sr d3"><div class="pay-icon"><svg class="ico"><use href="#i-card"/></svg></div><strong>Card &amp; PayPal</strong><span>Pay online by card or PayPal where this option is switched on, subject to provider availability.</span></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="alt" id="faq">
+  <div class="sec-head sr">
+    <span class="sec-label"><svg class="ico" width="14" height="14"><use href="#i-help"/></svg> FAQ</span>
+    <h2 class="sec-title">Questions schools ask</h2>
+  </div>
+  <div class="faq-list">
+    <details class="sr d1"><summary>What happens if we do not pay on time?</summary><p>You get a reminder and seven days of grace, and the system keeps working. After that, the school can still sign in, read every record, see its bill, and change its password, but it cannot add or change data until the term invoice is paid. Nothing is ever deleted.</p></details>
+    <details class="sr d2"><summary>Do parents pay through this system?</summary><p>Parents can pay school fees by mobile money and card, if your school switches that on. That is separate from what your school pays us. Providers charge a fee on each payment, set by them, not by us.</p></details>
+    <details class="sr d3"><summary>Will my data be safe, and whose is it?</summary><p>Your school's data belongs to your school. Each school is kept separate at the database level, so one school cannot see another's records. Schools sign an agreement covering children's data before we import it.</p></details>
+    <details class="sr d4"><summary>Can we use our own grading scale and report card layout?</summary><p>Yes. The grading scale is set per school. A report card layout that matches your current card can be added during onboarding; send us a sample.</p></details>
+    <details class="sr d1"><summary>What do we need to get started?</summary><p>Your list of classes and subjects, a spreadsheet of students and their guardians, your fee schedule, and a contact for each staff member who will use the system.</p></details>
+    <details class="sr d2"><summary>Do you work with schools outside Lusaka?</summary><p>Yes. The system runs in any modern web browser, so it works from anywhere with internet. Training can be remote or on site.</p></details>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="cta-section" id="contact">
+  <h2 class="sr">See it running with your own grades</h2>
+  <p class="sr">Book a 30-minute demo. We will show the teacher, headmaster, bursar, and parent screens side by side, and price your school in the call.</p>
+  <div class="demo-form sr">
+    <h3 style="font-size:22px;margin-bottom:4px;text-align:center">Book your free demo</h3>
+    <p style="font-size:14px;color:var(--text-muted);text-align:center;margin-bottom:24px">Fill in your details and we will call you within 24 hours.</p>
+    <form id="demoForm">
+      <div class="form-row">
+        <div class="fg"><label for="f_name">Your name *</label><input id="f_name" type="text" placeholder="e.g. John Banda" required></div>
+        <div class="fg"><label for="f_role">Role / title</label><input id="f_role" type="text" placeholder="e.g. Headteacher"></div>
+      </div>
+      <div class="fg"><label for="f_school">School name *</label><input id="f_school" type="text" placeholder="e.g. Sunbird Primary School" required></div>
+      <div class="form-row">
+        <div class="fg"><label for="f_phone">Phone number *</label><input id="f_phone" type="tel" placeholder="+260 97X XXX XXX" required></div>
+        <div class="fg"><label for="f_email">Email address</label><input id="f_email" type="email" placeholder="you@school.com"></div>
+      </div>
+      <div class="fg"><label for="f_students">Number of students</label>
+        <select id="f_students"><option value="">Select range…</option><option>Under 300</option><option>301 – 800</option><option>801 and above</option></select></div>
+      <button type="submit" class="btn-submit"><svg class="ico"><use href="#i-calendar"/></svg> Book my free demo</button>
+      <p class="form-note">Your information is kept private. We never spam.</p>
+      <div id="successMsg">Demo request received. Our team will call you within 24 hours.</div>
+    </form>
+  </div>
+  <p style="margin-top:32px;font-size:15px;opacity:.9;position:relative;z-index:1" class="sr">
+    Or message us on WhatsApp: <a href="https://wa.me/260000000000" style="color:#fff;text-decoration:underline;font-weight:600">+260 000 000 000</a> <em>(replace with your number)</em>
+  </p>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-brand"><img src="/mark.svg" alt="" />Nimbus iSukulu</div>
+      <p style="font-size:14px;line-height:1.7;max-width:320px">The complete school operating system for Zambia. Control, cashflow, and the confidence to grow, in one secure platform.</p>
+    </div>
+    <div><h4>Features</h4><ul>
+      <li><a href="#features"><svg class="ico"><use href="#i-check"/></svg>Results approval</a></li>
+      <li><a href="#features"><svg class="ico"><use href="#i-wallet"/></svg>Mobile money fees</a></li>
+      <li><a href="#features"><svg class="ico"><use href="#i-family"/></svg>Parent portal</a></li>
+      <li><a href="#features"><svg class="ico"><use href="#i-message"/></svg>WhatsApp updates</a></li></ul></div>
+    <div><h4>Schools</h4><ul>
+      <li><a href="#"><svg class="ico"><use href="#i-school"/></svg>Private schools</a></li>
+      <li><a href="#"><svg class="ico"><use href="#i-bank"/></svg>Government schools</a></li>
+      <li><a href="#"><svg class="ico"><use href="#i-cap"/></svg>International schools</a></li>
+      <li><a href="#"><svg class="ico"><use href="#i-users"/></svg>School networks</a></li></ul></div>
+    <div><h4>Platform</h4><ul>
+      <li><a href="/login"><svg class="ico"><use href="#i-login"/></svg>Client login</a></li>
+      <li><a href="tel:+260000000000"><svg class="ico"><use href="#i-phone"/></svg>+260 000 000 000</a></li>
+      <li><a href="https://wa.me/260000000000" target="_blank" rel="noopener"><svg class="ico"><use href="#i-message"/></svg>WhatsApp us</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <span>&copy; 2026 Nimbus iSukulu. All rights reserved.</span>
+    <span><a href="#">Privacy policy</a> · <a href="#">Terms of service</a></span>
+  </div>
+</footer>
+
+<script>
+// Scroll progress and glass nav
+const prog = document.getElementById('prog');
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  const pct = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+  prog.style.transform = 'scaleX(' + pct + ')';
+  nav.classList.toggle('solid', window.scrollY > 50);
+}, { passive: true });
+
+// Reveal on scroll
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('up'); io.unobserve(e.target); } });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.sr, .sr-l, .sr-r').forEach(el => io.observe(el));
+
+// How-it-works progress line
+const steps = document.querySelectorAll('.how-step');
+const lineFill = document.getElementById('howLineFill');
+const stepIO = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const idx = +e.target.dataset.step;
+    e.target.classList.add('active');
+    if (lineFill) lineFill.style.height = ((idx + 1) / steps.length) * 100 + '%';
+  });
+}, { threshold: 0.5 });
+steps.forEach(s => stepIO.observe(s));
+
+// Mobile menu
+const toggle = document.getElementById('navToggle');
+const menu = document.getElementById('mobileMenu');
+toggle.addEventListener('click', () => {
+  const open = menu.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
+
+// Smooth anchors
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// Demo form: the request is only shown here for now; it is not yet sent to anyone
+document.getElementById('demoForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  document.getElementById('successMsg').style.display = 'block';
+  e.target.reset();
+});
+</script>
+<section id="find-school" style="padding:56px 20px;background:#f4f7fb;text-align:center;font-family:system-ui,Segoe UI,Arial,sans-serif">
+  <h2 style="margin:0 0 8px;color:#1e293b">Find your school</h2>
+  <p style="margin:0 0 18px;color:#475569">Type your school's code to visit its website, read its news, or apply for a place.</p>
+  <form onsubmit="event.preventDefault();var c=this.code.value.trim().toLowerCase().replace(/\s+/g,'-');if(c)window.location.href='/site/'+encodeURIComponent(c);" style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+    <input name="code" placeholder="School code, e.g. school-a" required style="padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;min-width:240px;font-size:16px">
+    <button type="submit" style="padding:12px 20px;border:0;border-radius:10px;background:#2F5597;color:#fff;font-size:16px;font-weight:600;cursor:pointer">Go to school website</button>
+  </form>
+</section>
+</body>
+</html>
