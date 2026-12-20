@@ -130,3 +130,5 @@ if not DEBUG:
 
 # Chat attachments live here, outside the public web root. They are only served through an authorised download.
 MEDIA_ROOT = BASE_DIR / "media"
+
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in os.environ.get("DJANGO_CSRF_ORIGINS", "").split(",") if o.strip()]
