@@ -73,31 +73,21 @@ FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
 WSGI_APPLICATION = "config.wsgi.application"
 
 
-def _db(user, password):
-    return {
-        "ENGINE": "django.db.backends.postgresql",
-        "NAME": os.environ.get("DB_NAME", "schoolerp"),
-        "HOST": os.environ.get("DB_HOST", "localhost"),
-        "PORT": os.environ.get("DB_PORT", "5432"),
-        "USER": user,
-        "PASSWORD": password,
-        "OPTIONS": {"sslmode": "require"}, 
-    }
-
-
 
 # Delete the _db function entirely.
 # Replace the DATABASES dictionary with this:
 DATABASES = {
+    # The running app: connects as school_app (not superuser, NOBYPASSRLS), so row-level security is enforced.
     "default": dj_database_url.config(
-        env="DATABASE_URL", 
-        conn_max_age=600, 
-        ssl_require=True # Handles Neon SSL automatically
+        env="DATABASE_URL",
+        conn_max_age=600,
+        ssl_require=os.environ.get("DB_SSLMODE", "require") == "require",
     ),
+    # Migrations and admin commands only: python manage.py migrate --database=owner
     "owner": dj_database_url.config(
-        env="OWNER_DATABASE_URL", 
-        conn_max_age=600, 
-        ssl_require=True
+        env="OWNER_DATABASE_URL",
+        conn_max_age=600,
+        ssl_require=os.environ.get("DB_SSLMODE", "require") == "require",
     ),
 }
 
