@@ -1,0 +1,77 @@
+# Render blueprint: a web service (the app) and a background worker (sends WhatsApp/notifications).
+services:
+  - type: web
+    name: nimbus-isukulu
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements-prod.txt
+    # migrations run as the owner role, then the app starts
+    startCommand: python manage.py migrate --database=owner && gunicorn config.wsgi --bind 0.0.0.0:$PORT --workers 3 --access-logfile -
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false            # e.g. nimbus-isukulu.onrender.com
+      - key: DJANGO_CSRF_ORIGINS
+        sync: false            # e.g. https://nimbus-isukulu.onrender.com
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SECRETS_KEY
+        sync: false            # Fernet key, generated once and kept safe
+      - key: DB_HOST
+        sync: false            # from Neon
+      - key: DB_NAME
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_SSLMODE
+        value: require
+      - key: OWNER_DB_USER
+        sync: false
+      - key: OWNER_DB_PASSWORD
+        sync: false
+      - key: APP_DB_USER
+        sync: false
+      - key: APP_DB_PASSWORD
+        sync: false
+      - key: NUM_PROXIES
+        value: "1"
+      - key: DJANGO_SSL_REDIRECT
+        value: "1"
+      - key: DJANGO_HSTS_SECONDS
+        value: "3600"
+
+  - type: worker
+    name: nimbus-worker
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: python manage.py send_notifications --interval 15
+    envVars:
+      - fromService:
+          type: web
+          name: nimbus-isukulu
+          envVarKey: DJANGO_SECRET_KEY
+      - fromService:
+          type: web
+          name: nimbus-isukulu
+          envVarKey: SECRETS_KEY
+      - key: DJANGO_DEBUG
+        value: "0"
+      - key: DB_HOST
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_SSLMODE
+        value: require
+      - key: APP_DB_USER
+        sync: false
+      - key: APP_DB_PASSWORD
+        sync: false

@@ -89,9 +89,11 @@ TEMPLATES = [
     },
 ]
 
+# Local work uses DB_SSLMODE=disable. Render uses the default, "require".
+SSL = os.environ.get("DB_SSLMODE", "require") == "require"
 DATABASES = {
-    "default": dj_database_url.config(env="DATABASE_URL", conn_max_age=600, ssl_require=True),
-    "owner": dj_database_url.config(env="OWNER_DATABASE_URL", conn_max_age=600, ssl_require=True),
+    "default": dj_database_url.config(env="DATABASE_URL", conn_max_age=600, ssl_require=SSL),
+    "owner": dj_database_url.config(env="OWNER_DATABASE_URL", conn_max_age=600, ssl_require=SSL),
 }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

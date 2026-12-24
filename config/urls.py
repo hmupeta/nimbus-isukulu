@@ -28,35 +28,13 @@ from accounting import statements_api as stmt_api
 from schoolsite import seo
 from studentportal import api as sp
 from schoolsite import api as site
+from academics import weekly
 from fees import views as fees
 from notifications import api as wa
 from payments import api as pay
 from portal import views as portal
 from reports import views as rep
 from students import views as stu
-import os
-from django.conf import settings as dj_settings
-from django.db import connection
-from django.http import JsonResponse
-
-def db_diagnostics(request):
-    """Temporary. Shows what the live server sees. Needs DIAG_TOKEN. Remove after use."""
-    token = os.environ.get("DIAG_TOKEN", "")
-    if not token or request.GET.get("token") != token:
-        return JsonResponse({"error": "not found"}, status=404)
-    from tenancy.models import Tenant
-    db = dj_settings.DATABASES["default"]
-    with connection.cursor() as cur:
-        cur.execute("SELECT current_user, current_database()")
-        user, name = cur.fetchone()
-    return JsonResponse({
-        "connected_as": user,
-        "database": name,
-        "db_host": db.get("HOST"),
-        "tenants": list(Tenant.objects.values("slug", "status")),
-        "school_code_header_received": request.headers.get("X-Tenant-Slug"),
-        "tenancy_middleware": [m for m in dj_settings.MIDDLEWARE if "tenancy" in m],
-    })
 
 router = SimpleRouter(trailing_slash=False)
 router.register("users", acc.UserViewSet, basename="user")
@@ -251,6 +229,11 @@ urlpatterns = [
     path("api/site/settings", site.SiteSettingsView.as_view()),
     path("api/site/<str:kind>", site.ContentView.as_view()),
     path("api/site/<str:kind>/<uuid:pk>", site.ContentDetailView.as_view()),
+    path("api/assessment/settings", weekly.AssessmentSettingsView.as_view()),
+    path("api/assignments/confirm-week", weekly.ConfirmWeekView.as_view()),
+    path("api/assignments/weeks", weekly.WeeksView.as_view()),
+    path("api/results/final", weekly.FinalResultsView.as_view()),
+    path("api/parent/children/<uuid:pk>/assignments", weekly.ChildAssignmentsView.as_view()),
     path("api/billing", bill.BillingView.as_view()),
     path("api/billing/invoices/<str:number>/pay", bill.PayInvoiceView.as_view()),
     path("api/billing/attempts/<uuid:pk>", bill.AttemptView.as_view()),
@@ -277,5 +260,4 @@ urlpatterns = [
     path("sitemap.xml", seo.sitemap),
     path("site/<slug:slug>", seo.school_page),
     re_path(r"^(?!api/).*$", spa),
-    path("api/health/db", db_diagnostics),
 ]

@@ -14,6 +14,7 @@ from portal.views import children_of
 from students.models import SchoolClass, Student, Term
 from tenancy.viewsets import get_param, parse_uuid
 
+from academics.weekly import week_confirmed
 from . import service
 from .models import ClassSession, SessionMark, StaffAttendance
 
@@ -152,6 +153,8 @@ class AssignmentsView(APIView):
                 raise InvalidOperation
         except InvalidOperation:
             raise ValidationError({"maxScore": "The maximum score must be a positive number."})
+        if week_confirmed(cls.id, parse_day(d.get("week_start"))):
+            raise ValidationError({"detail": "This week was confirmed by the class teacher and can no longer be changed."})
         a = ClassAssignment.objects.create(school_class=cls, subject=subj, term=term, title=title[:150], week_start=parse_day(d.get("week_start")),
                                            due_on=parse_day(d["due_on"]) if d.get("due_on") else None, max_score=mx, created_by=None)
         return Response(assignment_payload(a, True), status=201)
@@ -174,6 +177,8 @@ class AssignmentScoresView(APIView):
         a = ClassAssignment.objects.select_related("school_class").filter(id=pk).first()
         if a is None:
             raise NotFound()
+        if week_confirmed(a.school_class_id, a.week_start):
+            raise ValidationError({"detail": "This week was confirmed by the class teacher and can no longer be changed."})
         if not service.can_mark_subject(request.user, a.school_class, a.subject_id):
             raise PermissionDenied("Only the subject teacher of this class marks its assignments.")
         valid = {str(s.id) for s in service.roster(a.school_class)}

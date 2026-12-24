@@ -92,3 +92,19 @@ class AssignmentScore(TenantModel):
 
     class Meta:
         constraints = [models.UniqueConstraint(fields=["tenant", "assignment", "student"], name="uniq_assignment_score_per_student")]
+
+
+class AssessmentSettings(TenantModel):
+    """How much weekly assignments count toward the term mark. 0 = not counted (junior schools)."""
+    assignment_weight = models.DecimalField(max_digits=5, decimal_places=2, default=0)
+
+
+class WeekConfirmation(TenantModel):
+    """The class teacher confirms a class's weekly assignments. After this, that week cannot be changed."""
+    school_class = models.ForeignKey("students.SchoolClass", on_delete=models.PROTECT, related_name="+")
+    week_start = models.DateField()
+    confirmed_by = models.ForeignKey("accounts.User", null=True, blank=True, on_delete=models.SET_NULL, related_name="+")
+    confirmed_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=["tenant", "school_class", "week_start"], name="uniq_week_confirmation")]
